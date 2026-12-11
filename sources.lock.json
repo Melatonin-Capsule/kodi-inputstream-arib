@@ -1,0 +1,21 @@
+{
+  "addon_id": "inputstream.arib",
+  "version": "0.1.1",
+  "upstream": {
+    "url": "https://github.com/xbmc/inputstream.ffmpegdirect",
+    "branch": "Omega",
+    "revision": "3c596496d2360f7b25ff58886a81cb1273266481"
+  },
+  "kodi_sdk": {
+    "url": "https://github.com/xbmc/xbmc",
+    "tag": "21.2-Omega",
+    "revision": "d1a1d48c3cb3722d39264ffdd8132f755ffecd27",
+    "api": "3.3.0"
+  },
+  "ffmpeg": "6.0.1 + libaribcaption backport",
+  "libaribcaption": "1.1.2",
+  "freetype": "2.13.2",
+  "ndk": "r21e / 21.4.7075529",
+  "abi": "armeabi-v7a",
+  "android_api": 21
+}

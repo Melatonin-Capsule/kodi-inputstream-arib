@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="inputstream.arib" version="0.1.1" name="ARIB Caption Bridge" provider-name="Melatonin-Capsule / Team Kodi and Ross Nicholson">
+  <requires>
+    <import addon="kodi.binary.global.main" version="2.0.2" />
+    <import addon="kodi.binary.global.general" version="1.0.5" />
+    <import addon="kodi.binary.global.filesystem" version="1.1.8" />
+    <import addon="kodi.binary.global.network" version="1.0.4" />
+    <import addon="kodi.binary.instance.inputstream" version="3.3.0" />
+  </requires>
+  <extension point="kodi.inputstream" name="arib" extension="" tags="true" listitemprops="program_number|stream_mode|open_mode|manifest_type|default_url|is_realtime_stream" library_android="inputstream.arib.so" />
+  <extension point="xbmc.addon.metadata">
+    <platform>android</platform>
+    <license>GPL-2.0-or-later</license>
+    <summary lang="ja_JP">Android Kodi 21 で ARIB 字幕を選択可能なビットマップ字幕として表示。</summary>
+    <summary lang="zh_CN">Android Kodi 21 的可开关 ARIB 位图字幕。</summary>
+    <summary lang="en_GB">Selectable ARIB bitmap captions for Android Kodi 21.</summary>
+    <description lang="ja_JP">実験的な Android ARMv7 InputStream アドオン。ARIB を保持した MPEG-TS の字幕を端末上で DVB へ変換します。映像・音声の再エンコードは行いません。Kodi 21.2 / API 3.3.0 向け。生放送の字幕制作遅延は解消しません。</description>
+    <description lang="zh_CN">实验性 Android ARMv7 InputStream 插件，在设备上将 MPEG-TS 内的 ARIB 转为 DVB 字幕，保留原始音视频。适用于 Kodi 21.2 / API 3.3.0。输入必须保留 ARIB，不能消除直播字幕制作延迟。</description>
+    <description lang="en_GB">Experimental Android ARMv7 InputStream fork of inputstream.ffmpegdirect for Kodi 21.2 / API 3.3.0. Converts ARIB in MPEG-TS to DVB bitmap subtitles on device, without audio/video encoding. Requires retained ARIB captions. Does not remove live caption-production delay.</description>
+    <source>https://github.com/Melatonin-Capsule/kodi-inputstream-arib</source>
+    <assets><icon>icon.png</icon><fanart>fanart.jpg</fanart></assets>
+  </extension>
+</addon>

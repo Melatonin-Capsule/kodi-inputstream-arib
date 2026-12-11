@@ -1,0 +1,13 @@
+build/
+dist/
+deps/
+install/
+.cache/
+bin/
+__pycache__/
+*.pyc
+*.log
+.env
+status.json
+playlist.env
+!examples/playlist.env

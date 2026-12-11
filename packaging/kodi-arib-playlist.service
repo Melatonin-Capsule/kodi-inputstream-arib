@@ -1,0 +1,20 @@
+[Unit]
+Description=Mirakurun playlist properties for Kodi ARIB InputStream
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/kodi-arib-playlist
+EnvironmentFile=/etc/kodi-arib-playlist.env
+ExecStart=/usr/bin/python3 /opt/kodi-arib-playlist/playlist_server.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

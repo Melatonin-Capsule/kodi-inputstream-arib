@@ -1,0 +1,21 @@
+ARIB Caption Bridge / inputstream.arib
+
+This project is a fork of inputstream.ffmpegdirect, Omega branch:
+https://github.com/xbmc/inputstream.ffmpegdirect
+Revision: 3c596496d2360f7b25ff58886a81cb1273266481
+
+Original code and resources: Team Kodi, Ross Nicholson and other contributors.
+ARIB bridge additions and packaging: Melatonin-Capsule and contributors.
+The add-on is provided under GPL-2.0-or-later. Original copyright notices are
+retained in source files. See LICENSE.md and licenses/.
+
+Native components linked into the add-on:
+- FFmpeg 6.0.1 with a libaribcaption backport: LGPL-2.1-or-later for this build.
+- libaribcaption 1.1.2: MIT.
+- FreeType 2.13.2: FreeType License (FTL); portions of this software are based
+  on the work of the FreeType Team.
+- Kodi 21.2 development headers: GPL-2.0-or-later.
+
+Corresponding native library source and SDK headers are included in release
+source archives. Android system fonts, NDK toolchains and the C++ runtime
+provided by Kodi/Android are not bundled in the installation ZIP.

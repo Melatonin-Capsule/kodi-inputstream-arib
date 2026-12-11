@@ -1,0 +1,4 @@
+patches/*.patch -whitespace
+# Preserve upstream source and license formatting verbatim.
+source/** -whitespace
+licenses/** -whitespace
