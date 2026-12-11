@@ -1,6 +1,6 @@
 {
   "addon_id": "inputstream.arib",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "upstream": {
     "url": "https://github.com/xbmc/inputstream.ffmpegdirect",
     "branch": "Omega",

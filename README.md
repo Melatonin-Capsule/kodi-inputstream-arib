@@ -20,7 +20,7 @@ Kodi 本体の APK を作り直さず、アドオン ZIP を追加します。�
 
 ## インストールと再生
 
-1. [Releases](https://github.com/Melatonin-Capsule/kodi-inputstream-arib/releases) から `inputstream.arib-0.1.1-android-armv7.zip` を取得します。
+1. [Releases](https://github.com/Melatonin-Capsule/kodi-inputstream-arib/releases) から `inputstream.arib-0.1.2-android-armv7.zip` を取得します。
 2. Kodi の設定で必要に応じて「不明なソース」を許可し、「アドオン → ZIP ファイルからインストール」で追加します。
 3. 「マイアドオン → VideoPlayer InputStream」で **ARIB Caption Bridge** を有効にします。
 4. IPTV Simple Client の M3U に次のプロパティを追加します。ホスト名とサービス ID は自分の環境に置き換えてください。
@@ -38,6 +38,14 @@ http://mirakurun.local:40772/api/services/400101/stream
 `program_number` は放送の `serviceId`、URL は Mirakurun の複合 `id` を使います。この例ではそれぞれ `101` と `400101` です。ID は地域・サービスによって異なります。Kodi から Mirakurun の URL へ接続できる必要があります。
 
 チャンネルを開き直し、字幕を有効にして **Japanese ARIB captions (bitmap)** を選択します。字幕のある番組で確認してください。ストリームから既に ARIB が除去されている場合は利用できません。字幕を除去する中継経路ではなく、ARIB を保持した TS を入力してください。
+
+## 録画の ARIB 字幕（0.1.2 以降）
+
+`.ts` / `.m2ts` / `.mts` を直接開く場合にも本アドオンを使用します。字幕メニューから **Japanese ARIB captions (bitmap)** を選択できます。
+
+自動選択する場合は、同じリリースの `service.arib.recordings-0.1.0.zip` もインストールし、**ARIB Recording Subtitles** を有効にしてください。NFS、SMB、ローカルファイルの開始時に放送字幕を一度選びます。同じフォルダーに既定の SRT / ASS があっても、放送字幕を優先します。その後の手動選択は上書きしません。
+
+録画の一時停止・シークを有効にし、元ファイルと外部字幕は変更しません。ARIB のない録画に字幕を生成する機能ではありません。HTTP ライブの字幕選択はこの補助サービスの対象外です。MP4 / MKV などは拡張子の自動適用対象ではありません。
 
 ## 任意：M3U 自動生成ヘルパー
 

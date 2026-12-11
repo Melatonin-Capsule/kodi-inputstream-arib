@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="service.arib.recordings" version="0.1.0" name="ARIB Recording Subtitles" provider-name="Melatonin-Capsule">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0" />
+    <import addon="inputstream.arib" version="0.1.2" />
+  </requires>
+  <extension point="xbmc.service" library="recording_service.py" />
+  <extension point="xbmc.addon.metadata">
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <summary lang="ja_JP">録画の ARIB ビットマップ字幕を優先。</summary>
+    <summary lang="zh_CN">播放录像时优先选择 ARIB 广播字幕。</summary>
+    <summary lang="en_GB">Prefer broadcast ARIB bitmap subtitles for recordings.</summary>
+    <description lang="ja_JP">NFS・SMB・ローカル TS 録画の開始時に、inputstream.arib の放送字幕を一度選択します。外部 SRT/ASS と元の録画は変更しません。</description>
+    <description lang="zh_CN">在 NFS、SMB 或本地 TS 录像开始时，自动选择一次 inputstream.arib 提供的广播位图字幕。不修改原始录像或外部 SRT/ASS。</description>
+    <description lang="en_GB">Selects inputstream.arib broadcast bitmap captions once when an NFS, SMB or local TS recording starts. Leaves original media, sidecars and subsequent manual selections unchanged.</description>
+    <source>https://github.com/Melatonin-Capsule/kodi-inputstream-arib</source>
+  </extension>
+</addon>

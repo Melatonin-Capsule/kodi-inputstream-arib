@@ -30,7 +30,7 @@ namespace ffmpegdirect
   struct Properties
   {
     std::string m_programProperty;
-    bool m_isRealTimeStream;
+    bool m_isRealTimeStream = false;
     StreamMode m_streamMode = StreamMode::NONE;
     OpenMode m_openMode = OpenMode::DEFAULT;
     std::string m_manifestType;

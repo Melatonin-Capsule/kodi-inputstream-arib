@@ -20,7 +20,7 @@
 
 ## 安装与播放
 
-1. 从 [Releases](https://github.com/Melatonin-Capsule/kodi-inputstream-arib/releases) 下载 `inputstream.arib-0.1.1-android-armv7.zip`。
+1. 从 [Releases](https://github.com/Melatonin-Capsule/kodi-inputstream-arib/releases) 下载 `inputstream.arib-0.1.2-android-armv7.zip`。
 2. 必要时在 Kodi 中允许“未知来源”，通过“插件 → 从 ZIP 文件安装”安装。
 3. 在“我的插件 → VideoPlayer InputStream”启用 **ARIB Caption Bridge**。
 4. 给 IPTV Simple Client 使用的 M3U 添加以下属性。请替换主机名和服务 ID。
@@ -38,6 +38,14 @@ http://mirakurun.local:40772/api/services/400101/stream
 `program_number` 使用广播的 `serviceId`，URL 使用 Mirakurun 复合 `id`；示例中分别为 `101` 和 `400101`。实际 ID 随地区和频道而异。Kodi 必须能够直接访问该 Mirakurun 地址。
 
 重新打开频道，启用字幕并选择 **Japanese ARIB captions (bitmap)**。请用带字幕的节目测试。输入必须保留 ARIB；如果中间服务已经去除了广播字幕，本插件无法恢复。
+
+## 录像 ARIB 字幕（0.1.2 起）
+
+直接打开 `.ts` / `.m2ts` / `.mts` 时，也会使用本插件，可在字幕菜单选择 **Japanese ARIB captions (bitmap)**。
+
+若希望自动选中，请同时安装该发行版本中的 `service.arib.recordings-0.1.0.zip`，并启用 **ARIB Recording Subtitles**。它在 NFS、SMB 或本地录像开始时选择一次广播字幕，即使同目录存在默认 SRT / ASS 也优先选择 ARIB。之后手动切换字幕不会被覆盖。
+
+录像模式支持暂停和跳转，原始录像和外部字幕均不修改。没有 ARIB 的录像不会生成广播字幕。该字幕选轨辅助服务不干预 HTTP 直播；MP4 / MKV 等不属于扩展名自动应用范围。
 
 ## 可选：自动生成 M3U 属性
 

@@ -51,6 +51,13 @@ def main():
         if archive.testzip() is not None or archive.read('inputstream.arib/inputstream.arib.so') != binary:
             raise RuntimeError('Invalid add-on archive')
 
+    selection = dist/'service.arib.recordings-0.1.0.zip'
+    with zipfile.ZipFile(selection, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+        archive.write(ROOT/'packaging/recording-service.xml', 'service.arib.recordings/addon.xml')
+        for name in ['recording_service.py', 'recording_subtitles.py']:
+            archive.write(ROOT/'resources'/name, 'service.arib.recordings/'+name)
+        archive.write(ROOT/'LICENSE.md', 'service.arib.recordings/LICENSE.md')
+
     helper = dist/f'kodi-arib-playlist-{version}.tar.gz'
     with tarfile.open(helper, 'w:gz') as archive:
         for name in ['playlist_server.py', 'examples/playlist.env', 'packaging/kodi-arib-playlist.service',
@@ -76,7 +83,7 @@ def main():
                     project_revision=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip())
     manifest_file = dist/'build-manifest.json'
     manifest_file.write_text(json.dumps(manifest, indent=2)+'\n')
-    assets = [addon, helper, source, manifest_file]
+    assets = [addon, selection, helper, source, manifest_file]
     (dist/'SHA256SUMS').write_text(''.join(sha256(path)+'  '+path.name+'\n' for path in assets))
     for path in assets:
         print(path.name, path.stat().st_size)

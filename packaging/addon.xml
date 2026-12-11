@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="inputstream.arib" version="0.1.1" name="ARIB Caption Bridge" provider-name="Melatonin-Capsule / Team Kodi and Ross Nicholson">
+<addon id="inputstream.arib" version="0.1.2" name="ARIB Caption Bridge" provider-name="Melatonin-Capsule / Team Kodi and Ross Nicholson">
   <requires>
     <import addon="kodi.binary.global.main" version="2.0.2" />
     <import addon="kodi.binary.global.general" version="1.0.5" />
@@ -7,7 +7,7 @@
     <import addon="kodi.binary.global.network" version="1.0.4" />
     <import addon="kodi.binary.instance.inputstream" version="3.3.0" />
   </requires>
-  <extension point="kodi.inputstream" name="arib" extension="" tags="true" listitemprops="program_number|stream_mode|open_mode|manifest_type|default_url|is_realtime_stream" library_android="inputstream.arib.so" />
+  <extension point="kodi.inputstream" name="arib" extension="ts|m2ts|mts" tags="true" listitemprops="program_number|stream_mode|open_mode|manifest_type|default_url|is_realtime_stream" library_android="inputstream.arib.so" />
   <extension point="xbmc.addon.metadata">
     <platform>android</platform>
     <license>GPL-2.0-or-later</license>

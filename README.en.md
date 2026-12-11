@@ -20,7 +20,7 @@ Install an add-on ZIP without rebuilding the Kodi APK. ARIB → DVB subtitle con
 
 ## Installation and playback
 
-1. Download `inputstream.arib-0.1.1-android-armv7.zip` from [Releases](https://github.com/Melatonin-Capsule/kodi-inputstream-arib/releases).
+1. Download `inputstream.arib-0.1.2-android-armv7.zip` from [Releases](https://github.com/Melatonin-Capsule/kodi-inputstream-arib/releases).
 2. Allow unknown sources in Kodi if needed, then use Add-ons → Install from ZIP file.
 3. Enable **ARIB Caption Bridge** under My add-ons → VideoPlayer InputStream.
 4. Add these properties to the M3U used by IPTV Simple Client. Replace the hostname and service IDs with your own.
@@ -38,6 +38,14 @@ http://mirakurun.local:40772/api/services/400101/stream
 `program_number` is the broadcast `serviceId`; the URL uses Mirakurun's composite `id`. Here they are `101` and `400101`. Actual IDs vary by region and service. The URL must be reachable from Kodi.
 
 Reopen the channel, enable subtitles and select **Japanese ARIB captions (bitmap)**. Test with a captioned programme. The input must retain ARIB data; captions removed by an intermediate service cannot be recovered.
+
+## Recording captions (0.1.2 and later)
+
+The add-on also handles files opened directly with `.ts`, `.m2ts` or `.mts` extensions. Select **Japanese ARIB captions (bitmap)** from the subtitle menu.
+
+For automatic selection, also install `service.arib.recordings-0.1.0.zip` from the same release and enable **ARIB Recording Subtitles**. This helper selects broadcast captions once when an NFS, SMB or local recording starts, even when a default SRT / ASS sidecar exists. Later manual subtitle choices are left alone.
+
+Recording mode enables pausing and seeking. Original media and sidecars are unchanged. Recordings without ARIB do not acquire broadcast captions. The selection helper leaves HTTP live streams alone; MP4 / MKV are not automatically routed by extension.
 
 ## Optional M3U helper
 
